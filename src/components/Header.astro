@@ -69,7 +69,7 @@ function isActive(href: string | undefined, children?: { href: string }[]) {
             href={item.href}
             class:list={[
               'font-heading font-semibold text-base px-3 py-2 rounded-sm transition-colors',
-              isActive(item.href) ? 'text-chm-red border-b-2 border-chm-red' : 'text-charcoal hover:text-deep-teal',
+              isActive(item.href) ? 'text-chm-red' : 'text-charcoal hover:text-deep-teal',
             ]}
           >
             {item.label}
