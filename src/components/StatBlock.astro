@@ -1,0 +1,17 @@
+---
+interface Props {
+  number: string;
+  label: string;
+}
+
+const { number, label } = Astro.props;
+---
+
+<div class="border-l-4 border-warm-gold pl-6 py-2">
+  <div class="font-heading font-black text-[clamp(2.75rem,2rem+2vw,4rem)] leading-none text-warm-gold">
+    {number}
+  </div>
+  <div class="font-heading font-semibold text-base mt-2">
+    {label}
+  </div>
+</div>

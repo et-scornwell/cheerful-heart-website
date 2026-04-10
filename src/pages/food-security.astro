@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import StatsBand from '../components/StatsBand.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Food Security" description="Operation Mango Tree: 5,000 mango trees, vegetable patches, and crop plots for 200 families in Tilori, Haiti.">
+  <Hero
+    image="/food-security/team-at-mango-tree.jpg"
+    alt="Team standing at a mango tree in Tilori, Haiti"
+    title="Food Security"
+    subtitle="Operation Mango Tree: Tilori, Haiti"
+  />
+
+  <StatsBand stats={[
+    { number: '5,000', label: 'Mango Trees Planted' },
+    { number: '200', label: 'Families Served' },
+    { number: '50', label: 'Vegetable Patches' },
+    { number: '50', label: 'Short Cycle Crop Plots' },
+  ]} />
+
+  <Section bg="ivory" width="md">
+    <div class="space-y-6 font-body text-dark-gray leading-relaxed">
+      <p>
+        For the people living in the Lamielle section of Haiti (the communities of Tilori, Lamielle, and Lagua), food security is a matter of having an improved quality of life. Sometimes it is a matter of survival. Many people in Haiti live on less than two dollars a day, which is not enough to have three meals a day. One meal a day is a common practice in these communities. Some days, a family will skip meals altogether. This leads to malnutrition, especially in children.
+      </p>
+      <p>
+        The people of these three communities have a strong desire to improve their situation. Families want to work together to improve their food production capability and their nutrition.
+      </p>
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <h2 class="font-heading font-bold text-2xl text-charcoal mb-6">The Project</h2>
+    <div class="space-y-6 font-body text-dark-gray leading-relaxed">
+      <p>
+        The Cheerful Heart Mission Food Security Project benefited 200 families in the three communities of Lamielle Section in Haiti and consisted of three components:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+        <div class="bg-white rounded-[12px] p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-lg text-deep-teal mb-2">Vegetable Patches</h3>
+          <p class="font-body text-sm text-dark-gray">50 vegetable patches containing cucumber, eggplant, carrot, radish, cabbage, lettuce, beets, and okra. Grown and harvested within 45 to 60 days.</p>
+        </div>
+        <div class="bg-white rounded-[12px] p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-lg text-deep-teal mb-2">Short Cycle Crops</h3>
+          <p class="font-body text-sm text-dark-gray">50 plots containing peanuts, beans, corn, millet, black eye beans, pigeon beans, and squash. Grown within 90 to 120 days.</p>
+        </div>
+        <div class="bg-white rounded-[12px] p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-lg text-deep-teal mb-2">5,000 Mango Trees</h3>
+          <p class="font-body text-sm text-dark-gray">Kent Mango variety, best suited for Haiti's climate. Purchased from nurseries in the Dominican Republic. A major income source during May–August.</p>
+        </div>
+      </div>
+      <p>
+        Families received seeds, fertilizer, garden tools, and fencing. They also received training on best practices for planting, growing, and harvesting their crops. The project was completed in 18 months.
+      </p>
+    </div>
+  </Section>
+
+  <Section bg="ivory" width="lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <img src="/food-security/mango-harvest-pile.jpg" alt="Pile of harvested mangoes in Tilori, Haiti" class="rounded-[12px] w-full" loading="lazy" />
+      </div>
+      <div>
+        <img src="/food-security/children-picking-mangoes.jpg" alt="Children picking mangoes in Tilori, Haiti" class="rounded-[12px] w-full" loading="lazy" />
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <div class="text-center">
+      <h2 class="font-heading font-bold text-2xl text-charcoal mb-4">You Can Help</h2>
+      <p class="font-body text-lg text-dark-gray mb-6 max-w-[680px] mx-auto">
+        The children of the Community Church of Kinnelon, New Jersey partnered with Cheerful Heart Mission to help with the Food Security Project through Operation Mango Tree. A gift of $15 provides a family with mango trees, tools, fertilizer, and training.
+      </p>
+      <Button href="/donate" variant="primary" size="lg">Donate Now</Button>
+    </div>
+  </Section>
+</BaseLayout>

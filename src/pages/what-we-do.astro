@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import StatsBand from '../components/StatsBand.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+---
+
+<BaseLayout title="What We Do" description="Learn about Cheerful Heart Mission's programs in health, education, and economic development serving the DR/Haiti border region.">
+  <Hero
+    image="/general/dominican-republic-flag.jpg"
+    alt="Dominican Republic landscape"
+    title="What We Do"
+    subtitle="Health, Education, and Economic Development"
+    compact
+  />
+
+  <Section bg="ivory" width="md">
+    <p class="font-body text-lg leading-relaxed text-dark-gray">
+      The Cheerful Heart Mission is a Christian humanitarian organization dedicated to improving the lives of the underprivileged people living on the border of the Dominican Republic and Haiti by funding and managing programs focused on health, education, and economic development. We serve all people in need without regard to race, gender, or religious belief.
+    </p>
+    <p class="font-body text-lg leading-relaxed text-dark-gray mt-6">
+      The focus of the Mission is three programs: Health, Education, and Economic Development. All three missions serve people living between the communities of Loma de Cabrera, DR and Tilori, Haiti.
+    </p>
+  </Section>
+
+  <StatsBand stats={[
+    { number: '2,400+', label: 'Latrines Built in 3 Communities' },
+    { number: '7,000+', label: 'Dental Patients Treated' },
+    { number: '5,000', label: 'Mango Trees Planted' },
+    { number: '24,000+', label: 'Dental Procedures Performed' },
+  ]} />
+
+  <Section bg="warm-gray" width="lg">
+    <h2 class="font-heading font-bold text-[clamp(1.625rem,1.5rem+1vw,2.25rem)] text-charcoal text-center mb-10">Our Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <ProgramCard
+        image="/dental/dental-clinic-active-wide-angle.jpg"
+        alt="Dental clinic in operation"
+        overline="Health"
+        title="Dental / Medical Mission"
+        description="Loma de Cabrera, DR and Tilori, Haiti. March 2026."
+        href="/dental-mission/clinic"
+      />
+      <ProgramCard
+        image="/music/music-school-group-photo.jpg"
+        alt="Music school students and teachers"
+        overline="Education"
+        title="Music Education Mission"
+        description="Loma de Cabrera, DR and Tilori, Haiti. January 2026."
+        href="/music-education"
+      />
+      <ProgramCard
+        image="/sanitation/new-latrine-with-staff.jpeg"
+        alt="Completed latrine with project staff"
+        overline="Public Health"
+        title="Sanitation Mission"
+        description="725 latrines in Tilori, 825 in Lamielle, 850 in Lagua. All completed."
+        href="/sanitation-mission"
+      />
+      <ProgramCard
+        image="/food-security/team-at-mango-tree.jpg"
+        alt="Team at mango tree in Tilori"
+        overline="Economic Development"
+        title="Food Security: Operation Mango Tree"
+        description="Tilori, Haiti. Completed 2023."
+        href="/food-security"
+      />
+      <ProgramCard
+        image="/general/girl-smiling-blue-uniform.jpg"
+        alt="Girl in blue school uniform"
+        overline="Public Health"
+        title="Potable Water Wells"
+        description="Tilori, Haiti. 2026."
+        href="/what-we-do"
+      />
+    </div>
+  </Section>
+
+  <Section bg="ivory" width="md">
+    <h2 class="font-heading font-bold text-[clamp(1.625rem,1.5rem+1vw,2.25rem)] text-charcoal mb-6">The Region We Serve</h2>
+    <div class="space-y-6 font-body text-dark-gray leading-relaxed">
+      <p>
+        The DR and Haiti share a 224-mile border on the island of Hispaniola where the DR occupies the eastern two-thirds and Haiti the western third. The border region of the two countries is especially poor. Being remotely located, this region is underserved by national governments that lack the adequate resources needed to assist all people equitably.
+      </p>
+      <p>
+        Haiti is the poorest country in the Americas and one of the very poorest in the world with estimated per capita nominal GDP of less than $1,000 per year. The vast majority of its 11 million people live on just a few dollars per day. Access to basic healthcare is not available to a majority of the people. One half of the population is under the age of twenty with fifty percent of the children unvaccinated.
+      </p>
+      <p>
+        The Dominican Republic has a population of 11 million people with a high percentage under the age of fifteen. The per capita GDP is approximately $9,000 per year and one million of its people live on just a few dollars per day.
+      </p>
+    </div>
+    <div class="mt-8 rounded-[12px] overflow-hidden">
+      <img src="/general/children-in-village-colorful.jpg" alt="Children in a village on the Dominican Republic and Haiti border" class="w-full" loading="lazy" />
+    </div>
+  </Section>
+</BaseLayout>

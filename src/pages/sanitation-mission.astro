@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import StatsBand from '../components/StatsBand.astro';
+---
+
+<BaseLayout title="Sanitation Mission" description="Cheerful Heart Mission has installed 2,400+ latrines across three communities in Haiti, dramatically reducing cholera and gastrointestinal disease.">
+  <Hero
+    image="/sanitation/hillside-shanty-community.jpeg"
+    alt="Hillside community in Haiti"
+    title="Sanitation Mission"
+    subtitle="Latrines save lives. Over 2,400 latrines built across three communities in Haiti."
+  />
+
+  <StatsBand stats={[
+    { number: '2,400+', label: 'Latrines Installed' },
+    { number: '3', label: 'Communities Served' },
+    { number: '0', label: 'Cholera Cases After Completion' },
+  ]} />
+
+  <Section bg="ivory" width="md">
+    <h2 class="font-heading font-bold text-2xl text-charcoal mb-6">Tilori, Haiti — 725 Latrines</h2>
+    <div class="font-body text-dark-gray leading-relaxed space-y-4">
+      <p>
+        In 2015, the Cheerful Heart Mission, in partnership with the Black Rock Church in Fairfield, Connecticut, completed the installation of 1,250 latrines (Cheerful Heart Mission 725, Black Rock 525) in the community of Tilori. Tilori is a community of over 3,000 people in the Central Plateau of Haiti.
+      </p>
+    </div>
+    <p class="font-heading font-bold text-sm text-deep-teal mt-4 uppercase tracking-wider">Completed 2015</p>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <h2 class="font-heading font-bold text-2xl text-charcoal mb-6">Lamielle, Haiti — 825 Latrines</h2>
+    <div class="font-body text-dark-gray leading-relaxed space-y-4">
+      <p>
+        In March of 2018, we accomplished our goal by installing a latrine at every home, every school, and every church in Lamielle, an exceptionally poor community in the Central Plateau of Haiti on the border with the Dominican Republic.
+      </p>
+      <p>
+        Lamielle has a population of 4,336 people living in 812 homes. Only 26 of the homes had a functioning latrine. Most people were forced to defecate in shallow pits or in open fields. Because drinking water is sourced from the local river, the resulting public health issues due to improper disposal of human waste were devastating.
+      </p>
+      <p>
+        Since the 2010 introduction of cholera into Haiti, over 750,000 people have been infected and an estimated 10,000 people have died. Cholera is an infectious disease spread primarily through water contaminated with human waste. Because Lamielle lacked proper sanitation, cholera outbreaks were a common occurrence.
+      </p>
+      <p>
+        Local healthcare professionals have indicated that since the completion of the Tilori and Lamielle Latrine Projects the incidence of cholera originating in these communities has decreased dramatically, to zero.
+      </p>
+    </div>
+    <p class="font-heading font-bold text-sm text-deep-teal mt-4 uppercase tracking-wider">Completed March 2018</p>
+  </Section>
+
+  <Section bg="ivory" width="md">
+    <h2 class="font-heading font-bold text-2xl text-charcoal mb-6">Lagua, Haiti — 850 Latrines</h2>
+    <div class="font-body text-dark-gray leading-relaxed space-y-4">
+      <p>
+        A public health crisis existed in Lagua, Haiti. Life-threatening gastrointestinal disease was endemic and commonplace due to the lack of proper sanitation. Infectious diseases, such as cholera, were spread through surface water contaminated with human fecal material. People were needlessly suffering and dying from easily preventable disease.
+      </p>
+      <p>
+        The Cheerful Heart Mission installed a latrine at every home, school, and church in the community of Lagua. The latrines were provided free of charge to the recipients. The recipients volunteered their labor to help construct their latrine.
+      </p>
+      <p>
+        Latrine installations included 765 at existing dwellings, 28 at new dwellings, 40 at schools, 12 at churches, and 5 in public areas. The project was completed in 2022 over a period of thirty-four months. The total project cost came in on budget at slightly under $400,000.
+      </p>
+      <p>
+        The effect on the public health of Lagua has been a dramatic reduction in the incidence of infectious gastrointestinal disease and the cases of cholera dropped to near zero after the project was completed.
+      </p>
+    </div>
+    <p class="font-heading font-bold text-sm text-deep-teal mt-4 uppercase tracking-wider">Completed 2022</p>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <h2 class="font-heading font-bold text-2xl text-charcoal mb-6">About Lagua</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div class="font-body text-dark-gray leading-relaxed space-y-4">
+        <p>
+          Lagua has a population of 4,176 people in 765 dwellings across nine neighborhoods. The population is very young: 56% are 19 or younger, while only 6% are 55 or older.
+        </p>
+        <p>
+          Only 29 of 765 dwellings had any type of sanitation and only 2 had functioning latrines before the project. Lagua was primarily an open-defecation community.
+        </p>
+        <p>
+          The main economic activity is farming. Only 45% of dwellings can be accessed by road. Horses and mules serve as the main mode of transportation. There are no social services, no security or emergency services, and no public utilities.
+        </p>
+      </div>
+      <div class="space-y-6">
+        <div>
+          <img src="/sanitation/woman-outside-tin-home.jpg" alt="Woman standing outside a tin home in Lagua" class="rounded-[12px] w-full" loading="lazy" />
+          <p class="font-heading text-sm text-medium-gray mt-2">The young and old face daily struggles.</p>
+        </div>
+        <div>
+          <img src="/sanitation/children-outside-stick-hut.jpg" alt="Children outside a stick and mud dwelling in Lagua" class="rounded-[12px] w-full" loading="lazy" />
+          <p class="font-heading text-sm text-medium-gray mt-2">Dwellings constructed of stick and mud.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="ivory" width="lg">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <img src="/sanitation/new-latrine-with-staff.jpeg" alt="Luis Fragoso with a newly constructed latrine in Tilori, Haiti" class="rounded-[12px] w-full aspect-[4/3] object-cover" loading="lazy" />
+        <p class="font-heading text-sm text-medium-gray mt-2">Newly constructed latrine in Tilori, Haiti</p>
+      </div>
+      <div>
+        <img src="/sanitation/makeshift-latrine-overgrown.jpeg" alt="Existing shallow pit in Lamielle, Haiti" class="rounded-[12px] w-full aspect-[4/3] object-cover" loading="lazy" />
+        <p class="font-heading text-sm text-medium-gray mt-2">Existing shallow pit in Lamielle, Haiti</p>
+      </div>
+      <div>
+        <img src="/sanitation/latrine-design-diagram.jpeg" alt="Cheerful Heart Mission latrine technical drawing" class="rounded-[12px] w-full aspect-[4/3] object-cover" loading="lazy" />
+        <p class="font-heading text-sm text-medium-gray mt-2">Cheerful Heart Mission latrine design</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="teal" width="md">
+    <div class="text-center">
+      <p class="font-heading font-black text-3xl text-white mb-2">It's simple.</p>
+      <p class="font-heading font-black text-3xl text-warm-gold">Latrines save lives.</p>
+    </div>
+  </Section>
+</BaseLayout>

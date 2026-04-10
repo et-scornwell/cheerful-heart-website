@@ -1,0 +1,19 @@
+---
+interface Props {
+  stats: { number: string; label: string }[];
+}
+
+import StatBlock from './StatBlock.astro';
+
+const { stats } = Astro.props;
+---
+
+<section class="bg-deep-teal text-white">
+  <div class="max-w-[1160px] mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
+    <div class:list={['grid gap-8', stats.length <= 3 ? `md:grid-cols-${stats.length}` : 'md:grid-cols-2 lg:grid-cols-4']}>
+      {stats.map((stat) => (
+        <StatBlock number={stat.number} label={stat.label} />
+      ))}
+    </div>
+  </div>
+</section>

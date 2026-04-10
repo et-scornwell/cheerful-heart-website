@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout title="Contact" description="Contact Cheerful Heart Mission to learn more about our work in the Dominican Republic and Haiti.">
+  <Section bg="ivory" width="md">
+    <div class="text-center mb-10">
+      <h1 class="font-heading font-black text-[clamp(2rem,1.5rem+2vw,3rem)] text-charcoal">Contact</h1>
+      <p class="font-body text-lg text-dark-gray mt-3">
+        To learn more about the Cheerful Heart Mission, please contact:
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[680px] mx-auto">
+      <div class="bg-white rounded-[12px] p-8 shadow-sm text-center">
+        <h2 class="font-heading font-bold text-xl text-charcoal mb-4">John Cornwell</h2>
+        <div class="space-y-2">
+          <a href="tel:+19736329912" class="block font-heading text-base text-deep-teal hover:text-deep-teal-hover transition-colors">
+            (973) 632-9912
+          </a>
+          <a href="mailto:JohnCornwell@CheerfulHeartMission.org" class="block font-heading text-sm text-deep-teal hover:text-deep-teal-hover transition-colors break-all">
+            JohnCornwell@CheerfulHeartMission.org
+          </a>
+        </div>
+      </div>
+      <div class="bg-white rounded-[12px] p-8 shadow-sm text-center">
+        <h2 class="font-heading font-bold text-xl text-charcoal mb-4">Carol Cornwell</h2>
+        <div class="space-y-2">
+          <a href="tel:+12015720266" class="block font-heading text-base text-deep-teal hover:text-deep-teal-hover transition-colors">
+            (201) 572-0266
+          </a>
+          <a href="mailto:CarolCornwell@CheerfulHeartMission.org" class="block font-heading text-sm text-deep-teal hover:text-deep-teal-hover transition-colors break-all">
+            CarolCornwell@CheerfulHeartMission.org
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <address class="not-italic bg-warm-gray rounded-[12px] p-6 font-heading text-base text-dark-gray inline-block">
+        Cheerful Heart Mission<br />
+        794 West Shore Drive<br />
+        Kinnelon, NJ 07405
+      </address>
+    </div>
+  </Section>
+</BaseLayout>

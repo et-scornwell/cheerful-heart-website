@@ -1,0 +1,152 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'What We Do', href: '/what-we-do' },
+  {
+    label: 'Our Missions',
+    children: [
+      { label: 'Dental Mission', href: '/dental-mission/clinic' },
+      { label: 'Music Education', href: '/music-education' },
+      { label: 'Sanitation Mission', href: '/sanitation-mission' },
+      { label: 'Food Security', href: '/food-security' },
+    ],
+  },
+  { label: 'Videos', href: '/videos' },
+  { label: 'Resources', href: '/resources' },
+  { label: 'Contact', href: '/contact' },
+];
+
+function isActive(href: string | undefined, children?: { href: string }[]) {
+  if (href && currentPath === href) return true;
+  if (children) return children.some(c => currentPath.startsWith(c.href));
+  return false;
+}
+---
+
+<header class="bg-white sticky top-0 z-50 border-b border-border transition-shadow" id="site-header">
+  <div class="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 shrink-0">
+      <img src="/branding/logo-green-background.png" alt="Cheerful Heart Mission" class="h-10 lg:h-12 w-auto" />
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+      {navItems.map((item) => (
+        item.children ? (
+          <div class="relative group">
+            <button
+              class:list={[
+                'font-heading font-semibold text-base px-3 py-2 rounded-sm transition-colors inline-flex items-center gap-1',
+                isActive(undefined, item.children) ? 'text-chm-red' : 'text-charcoal hover:text-deep-teal',
+              ]}
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              {item.label}
+              <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="absolute top-full left-0 pt-1 hidden group-hover:block">
+              <div class="bg-white rounded-[12px] shadow-lg py-2 min-w-[220px] border border-border">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    class:list={[
+                      'block px-4 py-2.5 font-heading font-semibold text-sm transition-colors',
+                      currentPath.startsWith(child.href) ? 'text-chm-red bg-warm-ivory' : 'text-charcoal hover:text-deep-teal hover:bg-warm-ivory',
+                    ]}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            class:list={[
+              'font-heading font-semibold text-base px-3 py-2 rounded-sm transition-colors',
+              isActive(item.href) ? 'text-chm-red border-b-2 border-chm-red' : 'text-charcoal hover:text-deep-teal',
+            ]}
+          >
+            {item.label}
+          </a>
+        )
+      ))}
+    </nav>
+
+    <!-- Desktop Donate + Mobile Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="/donate" class="hidden lg:inline-flex items-center px-6 py-2.5 bg-chm-red text-white font-heading font-bold text-sm rounded-[8px] hover:bg-chm-red-dark transition-colors">
+        Donate
+      </a>
+      <button
+        class="lg:hidden p-2 text-charcoal"
+        id="mobile-menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <svg class="w-6 h-6" id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg class="w-6 h-6 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="fixed inset-0 top-16 bg-charcoal z-40 hidden flex-col p-6 overflow-y-auto" id="mobile-menu">
+    <nav class="flex flex-col gap-2" aria-label="Mobile navigation">
+      <a href="/donate" class="block w-full text-center px-6 py-3 bg-chm-red text-white font-heading font-bold text-lg rounded-[8px] mb-4">
+        Donate
+      </a>
+      {navItems.map((item) => (
+        item.children ? (
+          <div>
+            <span class="block text-medium-gray font-heading font-semibold text-sm uppercase tracking-wider px-2 py-2">
+              {item.label}
+            </span>
+            {item.children.map((child) => (
+              <a href={child.href} class="block text-white font-heading font-bold text-xl px-4 py-3 hover:text-warm-gold transition-colors">
+                {child.label}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a href={item.href} class="block text-white font-heading font-bold text-xl px-2 py-3 hover:text-warm-gold transition-colors">
+            {item.label}
+          </a>
+        )
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden', !isOpen);
+    menu?.classList.toggle('flex', isOpen);
+    hamburger?.classList.toggle('hidden', isOpen);
+    closeIcon?.classList.toggle('hidden', !isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Sticky shadow on scroll
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      header?.classList.add('shadow-nav');
+    } else {
+      header?.classList.remove('shadow-nav');
+    }
+  });
+</script>

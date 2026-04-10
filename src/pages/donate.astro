@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+
+const form990Links = [
+  { year: '2024', url: 'http://www.cheerfulheartmission.org/s/Form-990-2024-Cheerful-Hearts-Mission.pdf' },
+  { year: '2023', url: 'http://www.cheerfulheartmission.org/s/2023-CHEERFUL-HEART-MISSION-INC-TAX-RETURN.pdf' },
+  { year: '2022', url: 'http://www.cheerfulheartmission.org/s/2022-CHEERFUL-HEART-MISSION-INC-TAX-RETURN-CLIENT-COPY-EXTRANET.pdf' },
+  { year: '2021', url: 'http://www.cheerfulheartmission.org/s/2021-CHEERFUL-HEART-MISSION-INC-TAX-RETURN-CLIENT-COPY-EXTRANET.pdf' },
+  { year: '2020', url: 'http://www.cheerfulheartmission.org/s/2020-Cheerful-Heart-Mission-Tax-Return.PDF' },
+  { year: '2019', url: 'http://www.cheerfulheartmission.org/s/2019-Cheerful-Heart-Mission-Tax-Return.PDF' },
+  { year: '2018', url: 'http://www.cheerfulheartmission.org/s/CHM-2018-990.pdf' },
+  { year: '2017', url: 'http://www.cheerfulheartmission.org/s/CMM-2017-Tax-Filing.PDF' },
+  { year: '2016', url: 'http://www.cheerfulheartmission.org/s/2016-Cheerful-Heart-Mission-990-as-filed.pdf' },
+  { year: '2015', url: 'http://static1.squarespace.com/static/52f4571de4b0c80880ebb3aa/t/57cecade9f7456813a37e2cd/1473170142728/Cheerful+Heart+Mission+990+from+EA+7+15+16.pdf' },
+];
+---
+
+<BaseLayout title="Donate" description="100% of your donation goes directly to Cheerful Heart Mission's work. Zero overhead. Zero admin costs.">
+  <Hero
+    image="/general/girls-brushing-teeth-smiling.jpg"
+    alt="Girls brushing their teeth and smiling"
+    title="You Can Make a Difference"
+    subtitle="100% of your money goes to support the mission's work."
+    ctaText="Donate Now"
+    ctaLink="#donate-section"
+  />
+
+  <Section bg="ivory" width="sm" id="donate-section">
+    <div class="text-center">
+      <div class="bg-deep-teal text-white rounded-[12px] p-8 mb-8">
+        <p class="font-heading font-bold text-xl">100% of your donation goes directly to the mission.</p>
+        <p class="font-heading text-base mt-2 text-gray-200">Zero overhead. Zero admin costs. Zero fundraising expenses.</p>
+      </div>
+
+      <div class="space-y-6 font-body text-dark-gray leading-relaxed text-left">
+        <p>
+          If you wish to make a gift to support our work, please make your check payable to <strong>Cheerful Heart Mission</strong> and mail it to:
+        </p>
+        <address class="not-italic bg-warm-gray rounded-[12px] p-6 font-heading text-base">
+          Cheerful Heart Mission<br />
+          794 West Shore Drive<br />
+          Kinnelon, NJ 07405
+        </address>
+        <p>
+          Or click the Donate button below to make a contribution using your credit card.
+        </p>
+      </div>
+
+      <div class="my-8">
+        <!-- TODO: Replace with actual payment processor URL -->
+        <Button href="#" variant="primary" size="donate">Donate</Button>
+      </div>
+
+      <p class="font-body text-dark-gray leading-relaxed text-left">
+        The Cheerful Heart Mission is an IRS classified 501(c)(3) Private Operating Foundation. Your contribution may be tax deductible.
+      </p>
+
+      <TrustSignals />
+
+      <p class="font-body italic text-dark-gray mt-6 text-center">
+        May God bless you for your caring spirit and your willingness to help the poor of this world.
+      </p>
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="sm">
+    <details class="group">
+      <summary class="font-heading font-bold text-lg text-charcoal cursor-pointer list-none flex items-center justify-between">
+        Financial Transparency — IRS Form 990 Filings
+        <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+      </summary>
+      <div class="mt-4 space-y-2">
+        {form990Links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class="block font-heading text-sm text-deep-teal hover:text-deep-teal-hover transition-colors py-1">
+            {link.year} IRS Form 990 — Cheerful Heart Mission Financial Information
+            <svg class="w-3.5 h-3.5 inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+          </a>
+        ))}
+      </div>
+    </details>
+  </Section>
+</BaseLayout>

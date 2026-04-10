@@ -1,0 +1,20 @@
+---
+interface Props {
+  images: { src: string; alt: string }[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+  {images.map((img) => (
+    <div class="aspect-[4/3] overflow-hidden rounded-[12px]">
+      <img
+        src={img.src}
+        alt={img.alt}
+        class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+        loading="lazy"
+      />
+    </div>
+  ))}
+</div>

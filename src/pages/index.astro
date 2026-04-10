@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import StatsBand from '../components/StatsBand.astro';
+---
+
+<BaseLayout title="Home">
+  <Hero
+    image="/general/two-children-walking-road-bw.jpg"
+    alt="Two children walking down a road in Haiti"
+    title="A Cheerful Heart is Good Medicine"
+    subtitle="Proverbs 17:22"
+    ctaText="Donate Now"
+    ctaLink="/donate"
+    secondaryCtaText="Learn More"
+    secondaryCtaLink="/what-we-do"
+  />
+
+  <Section bg="ivory" width="md">
+    <p class="font-body text-lg md:text-xl leading-relaxed text-dark-gray max-w-[680px] mx-auto text-center">
+      The Cheerful Heart Mission is a Christian humanitarian organization dedicated to improving the lives of the underprivileged people living on the border of the Dominican Republic and Haiti by funding and managing programs focused on health, education, and economic development. We serve all people in need without regard to race, gender, or religious belief.
+    </p>
+  </Section>
+
+  <StatsBand stats={[
+    { number: '2,400+', label: 'Latrines Built' },
+    { number: '7,000+', label: 'Dental Patients Treated' },
+    { number: '5,000', label: 'Mango Trees Planted' },
+    { number: '10+', label: 'Years of Service' },
+  ]} />
+
+  <Section bg="warm-gray" width="lg">
+    <h2 class="font-heading font-bold text-[clamp(1.625rem,1.5rem+1vw,2.25rem)] text-charcoal text-center mb-10">
+      Our Current Projects
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <ProgramCard
+        image="/dental/dental-clinic-active-wide-angle.jpg"
+        alt="Dental clinic in operation with volunteers treating patients"
+        overline="Health"
+        title="Dental / Medical Mission"
+        description="Providing dental and medical care in Loma de Cabrera and Tilori, Haiti."
+        href="/dental-mission/clinic"
+      />
+      <ProgramCard
+        image="/music/music-school-group-photo.jpg"
+        alt="Cheerful Heart School of Music students and teachers"
+        overline="Education"
+        title="Music Education Mission"
+        description="Free weekly music instruction in Loma de Cabrera, DR and Tilori, Haiti."
+        href="/music-education"
+      />
+      <ProgramCard
+        image="/sanitation/new-latrine-with-staff.jpeg"
+        alt="Completed latrine with project staff"
+        overline="Public Health"
+        title="Sanitation Mission"
+        description="850 latrines built in Lagua, Haiti. Completed 2022."
+        href="/sanitation-mission"
+      />
+      <ProgramCard
+        image="/food-security/team-at-mango-tree.jpg"
+        alt="Team standing at a mango tree in Tilori, Haiti"
+        overline="Economic Development"
+        title="Food Security: Operation Mango Tree"
+        description="5,000 mango trees, vegetable patches, and crop plots for 200 families in Tilori, Haiti."
+        href="/food-security"
+      />
+      <ProgramCard
+        image="/general/girl-smiling-blue-uniform.jpg"
+        alt="Girl smiling in blue school uniform"
+        overline="Public Health"
+        title="Potable Water Wells"
+        description="Bringing clean drinking water to Tilori, Haiti. 2026."
+        href="/what-we-do"
+      />
+    </div>
+  </Section>
+
+  <Section bg="ivory" width="lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <a href="/dental-mission/clinic" class="group relative block rounded-[12px] overflow-hidden aspect-[3/2]">
+        <img src="/dental/dental-team-seven-in-clinic.jpg" alt="Dental team working in the clinic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-6 text-white">
+          <h3 class="font-heading font-bold text-xl mb-1">About Our Dental / Medical Clinic</h3>
+          <p class="font-body text-sm opacity-90">Find out more about our organization and the communities we serve.</p>
+          <span class="font-heading font-semibold text-sm mt-2 inline-flex items-center gap-1 text-warm-gold">
+            Learn More
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </span>
+        </div>
+      </a>
+      <a href="/donate" class="group relative block rounded-[12px] overflow-hidden aspect-[3/2]">
+        <img src="/general/girls-brushing-teeth-smiling.jpg" alt="Girls brushing teeth and smiling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-6 text-white">
+          <h3 class="font-heading font-bold text-xl mb-1">How You Can Help</h3>
+          <p class="font-body text-sm opacity-90">Join us in improving the lives of some of the world's poorest communities.</p>
+          <span class="font-heading font-semibold text-sm mt-2 inline-flex items-center gap-1 text-warm-gold">
+            Find Out How
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

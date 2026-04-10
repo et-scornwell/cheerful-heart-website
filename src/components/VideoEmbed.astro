@@ -1,0 +1,20 @@
+---
+interface Props {
+  vimeoId: string;
+  title: string;
+}
+
+const { vimeoId, title } = Astro.props;
+---
+
+<div class="aspect-video rounded-[12px] overflow-hidden shadow-sm">
+  <iframe
+    src={`https://player.vimeo.com/video/${vimeoId}?h=0&title=0&byline=0&portrait=0`}
+    title={title}
+    class="w-full h-full"
+    frameborder="0"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+</div>

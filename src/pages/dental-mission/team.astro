@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import TeamMemberCard from '../../components/TeamMemberCard.astro';
+---
+
+<BaseLayout title="Dental Team" description="Meet the dedicated dental and medical professionals who volunteer with Cheerful Heart Mission.">
+  <Hero
+    image="/dental/dental-team-group-2016.jpg"
+    alt="Dental mission team group photo"
+    title="The Dental Team"
+    subtitle="Dedicated professionals volunteering their skills to serve communities in need."
+    compact
+  />
+
+  <Section bg="ivory" width="lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <TeamMemberCard
+        image="/dental/boy-with-baseball-and-dentist.jpg"
+        alt="Dr. Pamela Alberto"
+        name="Dr. Pamela Alberto"
+        role="Lead Dentist"
+        bio="Dr. Pamela Alberto and Dr. Jan Tracy will lead the next Dental Mission team. They will be joined by other dental and medical professionals from the Rutgers School of Dental Medicine, the William Paterson University Department of Nursing and the University of Pennsylvania School of Dental Medicine."
+      />
+      <TeamMemberCard
+        image="/dental/dental-team-in-waiting-room.jpg"
+        alt="Dr. Jan Tracy with team members"
+        name="Dr. Jan Tracy"
+        role="Lead Dentist, Professor of Nursing, William Paterson University"
+      />
+      <TeamMemberCard
+        image="/dental/dental-team-at-church-group.jpg"
+        alt="Dr. Art Sheppell with team"
+        name="Dr. Art Sheppell"
+        role="Medical Consultant, St. Clare's Health"
+        bio="Dr. Art Sheppell provides wide-ranging medical consultation to the mission team."
+      />
+      <TeamMemberCard
+        image="/dental/volunteer-greg-talking-to-boys.jpg"
+        alt="Greg Wroclawski talking with local children"
+        name="Greg Wroclawski"
+        role="Engineering & Equipment"
+        bio="Greg brings the engineering expertise and experience necessary to keep critical medical equipment functioning properly."
+      />
+      <TeamMemberCard
+        image="/dental/couple-portrait-outdoors.jpg"
+        alt="John and Carol Cornwell"
+        name="John and Carol Cornwell"
+        role="Founders, Operational Support"
+        bio="John and Carol Cornwell championed the founding of the Cheerful Heart Mission and accompany the team to provide operational support."
+      />
+      <TeamMemberCard
+        image="/dental/family-portrait-night.jpg"
+        alt="Frances and Luis Fragoso"
+        name="Frances and Luis Fragoso"
+        role="Project Director & Logistics"
+        bio="Luis Fragoso, the Mission's project director and pastor of The Free Methodist Church of Loma de Cabrera, and his wife Frances coordinate with local community leaders to transport children in need of care to the dental clinic."
+      />
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <blockquote class="text-center">
+      <p class="font-body italic text-xl text-dark-gray leading-relaxed max-w-[680px] mx-auto">
+        "If I could ask you for anything, I would ask you for a dentist."
+      </p>
+      <cite class="block mt-4 font-heading font-semibold text-sm text-medium-gray not-italic">
+        — Local Hospital Director
+      </cite>
+    </blockquote>
+  </Section>
+</BaseLayout>

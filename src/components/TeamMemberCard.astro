@@ -1,0 +1,22 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+  name: string;
+  role: string;
+  bio?: string;
+}
+
+const { image, alt, name, role, bio } = Astro.props;
+---
+
+<div class="bg-white rounded-[12px] shadow-sm overflow-hidden">
+  <div class="aspect-square overflow-hidden">
+    <img src={image} alt={alt} class="w-full h-full object-cover" loading="lazy" />
+  </div>
+  <div class="p-6">
+    <h3 class="font-heading font-bold text-lg text-charcoal">{name}</h3>
+    <p class="font-heading font-semibold text-sm text-deep-teal mt-1">{role}</p>
+    {bio && <p class="font-body text-sm text-dark-gray leading-relaxed mt-3">{bio}</p>}
+  </div>
+</div>

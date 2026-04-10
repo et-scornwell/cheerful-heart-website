@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+---
+
+<BaseLayout title="Videos" description="Watch videos about Cheerful Heart Mission's work in the Dominican Republic and Haiti.">
+  <Section bg="ivory" width="md">
+    <div class="text-center mb-10">
+      <h1 class="font-heading font-black text-[clamp(2rem,1.5rem+2vw,3rem)] text-charcoal">Videos</h1>
+      <p class="font-body text-lg text-dark-gray mt-3">Learn more about our mission through video.</p>
+    </div>
+
+    <div class="space-y-10">
+      <div>
+        <VideoEmbed vimeoId="642386060" title="Cheerful Heart Dental Mission 2021" />
+        <p class="font-heading font-semibold text-base text-charcoal mt-3">Cheerful Heart Dental Mission 2021</p>
+      </div>
+
+      <!-- TODO: Add Vimeo IDs for the following videos when available -->
+      <div class="bg-warm-gray rounded-[12px] p-8 text-center">
+        <p class="font-heading font-semibold text-base text-charcoal">Cheerful Heart Dental Mission</p>
+        <p class="font-body text-sm text-medium-gray mt-1">Video coming soon</p>
+      </div>
+
+      <div class="bg-warm-gray rounded-[12px] p-8 text-center">
+        <p class="font-heading font-semibold text-base text-charcoal">Cheerful Heart Mission — World Vision Child Sponsorship Visit to the DR and Haiti</p>
+        <p class="font-body text-sm text-medium-gray mt-1">Video coming soon</p>
+      </div>
+
+      <div class="bg-warm-gray rounded-[12px] p-8 text-center">
+        <p class="font-heading font-semibold text-base text-charcoal">Interview with Dr. Jan Tracy, Professor of Nursing, William Paterson University</p>
+        <p class="font-body text-sm text-medium-gray mt-1">Video coming soon</p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

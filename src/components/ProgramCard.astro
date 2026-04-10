@@ -1,0 +1,40 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+  overline?: string;
+  title: string;
+  description: string;
+  href: string;
+}
+
+const { image, alt, overline, title, description, href } = Astro.props;
+---
+
+<a href={href} class="group block bg-white rounded-[12px] shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+  <div class="aspect-[3/2] overflow-hidden">
+    <img
+      src={image}
+      alt={alt}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      loading="lazy"
+    />
+  </div>
+  <div class="p-6">
+    {overline && (
+      <span class="font-heading font-bold text-xs uppercase tracking-[0.1em] text-warm-gold mb-2 block">
+        {overline}
+      </span>
+    )}
+    <h3 class="font-heading font-bold text-lg text-charcoal mb-2 group-hover:text-deep-teal transition-colors">
+      {title}
+    </h3>
+    <p class="font-body text-sm text-dark-gray leading-relaxed mb-3">
+      {description}
+    </p>
+    <span class="font-heading font-semibold text-sm text-deep-teal inline-flex items-center gap-1">
+      Learn More
+      <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+    </span>
+  </div>
+</a>

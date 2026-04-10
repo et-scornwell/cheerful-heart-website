@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import StatsBand from '../../components/StatsBand.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import Button from '../../components/Button.astro';
+---
+
+<BaseLayout title="Dental Mission" description="Since 2011, Cheerful Heart Mission volunteers have treated over 7,000 people, performing over 24,000 dental procedures in the DR/Haiti border region.">
+  <Hero
+    image="/dental/dental-clinic-active-wide-angle.jpg"
+    alt="Dental clinic in operation with volunteers treating patients"
+    title="Dental Mission"
+    subtitle="Providing free dental care to those living in the impoverished border region of the Dominican Republic and Haiti."
+    ctaText="Donate $75"
+    ctaLink="/donate"
+    secondaryCtaText="Meet the Team"
+    secondaryCtaLink="/dental-mission/team"
+  />
+
+  <StatsBand stats={[
+    { number: '7,000+', label: 'Patients Treated' },
+    { number: '24,000+', label: 'Procedures Performed' },
+    { number: '11', label: 'Dental Missions' },
+    { number: '22', label: 'Volunteers (Most Recent)' },
+  ]} />
+
+  <Section bg="ivory" width="md">
+    <div class="max-w-[680px] mx-auto">
+      <VideoEmbed vimeoId="642386060" title="Cheerful Heart Dental Mission 2021" />
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <h2 class="font-heading font-bold text-[clamp(1.625rem,1.5rem+1vw,2.25rem)] text-charcoal mb-6">About Our Dental Mission</h2>
+    <div class="space-y-6 font-body text-dark-gray leading-relaxed">
+      <p>
+        During our 11th Dental Mission, 22 volunteers conducted a six-day clinic where we treated 713 patients performing 2,840 procedures, including extraction, restoration, cleaning, fluoride and sealing. We distributed 2,000 tubes of toothpaste and 5,000 toothbrushes.
+      </p>
+      <p>
+        Our dental clinic focus is on acute care with the priority being to restore decayed or damaged teeth. In addition, the team will also apply fluoride and sealant to healthy teeth for decay prevention. Our long-term goal is to reduce dental disease and thereby improve the overall health of the communities we serve.
+      </p>
+      <p>
+        The need for dental care in this region is great. Dental care is available on a limited basis in the larger cities but most people in rural areas do not have access to a dentist. There exists only one dental school in all of Haiti and it graduates a small number of students. With very few dentists in the country, dental care is unavailable to most Haitians.
+      </p>
+      <p>
+        In this border region owning a toothbrush is considered to be a luxury. Decay and other health risks associated with poor oral hygiene can be reduced with access to toothbrushes and toothpaste, and with basic education. We teach proper brushing techniques to children and adults, and distribute instructional material explaining proper dental care.
+      </p>
+      <p>
+        Dental disease can lead to serious health complications including disability and death. The consequences of poor dental care are devastating, but preventable with proper care.
+      </p>
+    </div>
+  </Section>
+
+  <Section bg="ivory" width="md">
+    <div class="text-center">
+      <img src="/dental/brushing-demo-dinosaur-puppet.jpg" alt="Dental volunteer demonstrating brushing techniques with a dinosaur puppet" class="rounded-[12px] mx-auto mb-8 max-w-full" loading="lazy" />
+      <h2 class="font-heading font-bold text-2xl text-charcoal mb-4">You Can Make a Difference</h2>
+      <p class="font-body text-lg text-dark-gray mb-6 max-w-[680px] mx-auto">
+        A gift of $75 will provide complete dental care for one child. If you have been to the dentist lately you know this is a good value. Donations larger than $75 are always appreciated and allow us to offer more care to more children.
+      </p>
+      <Button href="/donate" variant="primary" size="lg">Donate Now</Button>
+    </div>
+  </Section>
+
+  <Section bg="warm-gray" width="md">
+    <div class="flex flex-wrap justify-center gap-4">
+      <Button href="/dental-mission/team" variant="secondary">Meet the Team</Button>
+      <Button href="/dental-mission/gallery" variant="ghost">View Gallery</Button>
+    </div>
+  </Section>
+</BaseLayout>

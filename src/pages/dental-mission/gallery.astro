@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import ImageGallery from '../../components/ImageGallery.astro';
+import Button from '../../components/Button.astro';
+
+const images = [
+  { src: '/dental/dental-clinic-active-wide-angle.jpg', alt: 'Dental clinic in active operation, wide angle view' },
+  { src: '/dental/dental-clinic-active-wide-angle-2.jpg', alt: 'Dental clinic in active operation, second angle' },
+  { src: '/dental/dental-clinic-room-multiple-chairs.jpg', alt: 'Dental clinic room with multiple treatment chairs' },
+  { src: '/dental/clinic-setup-wide-angle.jpg', alt: 'Clinic setup, wide angle view' },
+  { src: '/dental/dental-team-seven-in-clinic.jpg', alt: 'Seven dental team members working in the clinic' },
+  { src: '/dental/dental-team-group-2016.jpg', alt: 'Dental mission team group photo, 2016' },
+  { src: '/dental/dental-team-outdoors-six-scrubs.jpg', alt: 'Six dental team members outdoors in scrubs' },
+  { src: '/dental/dental-team-at-church-group.jpg', alt: 'Dental team at church group' },
+  { src: '/dental/dental-team-in-waiting-room.jpg', alt: 'Dental team in waiting room' },
+  { src: '/dental/team-at-clinic-building-group.jpg', alt: 'Team at clinic building, group photo' },
+  { src: '/dental/team-at-clinic-building-wide.jpg', alt: 'Team at clinic building, wide shot' },
+  { src: '/dental/dentist-examining-child-closeup.jpg', alt: 'Dentist examining a child, close-up' },
+  { src: '/dental/dentist-examining-child-closeup-2.jpg', alt: 'Dentist examining a child, close-up second angle' },
+  { src: '/dental/dentist-examining-boy-church.jpg', alt: 'Dentist examining a boy at the church' },
+  { src: '/dental/dentist-examining-boy-church-2.jpg', alt: 'Dentist examining a boy at the church, second angle' },
+  { src: '/dental/dentist-treating-child-blue-chair.jpg', alt: 'Dentist treating a child in blue chair' },
+  { src: '/dental/dentist-treating-adult-closeup.jpg', alt: 'Dentist treating an adult, close-up' },
+  { src: '/dental/dentists-treating-patient-supervised.jpg', alt: 'Dentists treating a patient under supervision' },
+  { src: '/dental/dentist-screening-girl-gazebo.jpg', alt: 'Dentist screening a girl at the gazebo' },
+  { src: '/dental/dental-screening-girl-open-mouth.jpg', alt: 'Dental screening, girl with open mouth' },
+  { src: '/dental/dental-screening-boy-striped-shirt.jpg', alt: 'Dental screening, boy in striped shirt' },
+  { src: '/dental/girl-dental-exam-closeup.jpg', alt: 'Girl during dental exam, close-up' },
+  { src: '/dental/girl-smiling-in-dental-chair.jpg', alt: 'Girl smiling in dental chair' },
+  { src: '/dental/boy-smiling-in-dental-chair.jpg', alt: 'Boy smiling in dental chair' },
+  { src: '/dental/girl-smiling-dental-chair-curly-hair.jpg', alt: 'Girl with curly hair smiling in dental chair' },
+  { src: '/dental/patient-open-mouth-dental-issue.jpg', alt: 'Patient showing dental condition' },
+  { src: '/dental/tooth-extraction-closeup.jpg', alt: 'Tooth extraction procedure close-up' },
+  { src: '/dental/brushing-demo-dinosaur-puppet.jpg', alt: 'Brushing demonstration with dinosaur puppet' },
+  { src: '/dental/brushing-demo-dinosaur-puppet-2.jpg', alt: 'Brushing demonstration with dinosaur puppet, second photo' },
+  { src: '/dental/toothbrush-toothpaste-distribution-table.jpg', alt: 'Toothbrush and toothpaste distribution table' },
+  { src: '/dental/dental-instruments-closeup.jpg', alt: 'Dental instruments close-up' },
+  { src: '/dental/instruments-laid-out-on-table.jpg', alt: 'Instruments laid out on a table' },
+  { src: '/dental/supply-room-cases-packed.jpg', alt: 'Supply room with packed cases' },
+  { src: '/dental/supply-cases-warehouse-rows.jpg', alt: 'Supply cases in warehouse rows' },
+  { src: '/dental/sterilization-team-four-women.jpg', alt: 'Four women on the sterilization team' },
+  { src: '/dental/sterilization-team-three-women.jpg', alt: 'Three women on the sterilization team' },
+  { src: '/dental/hygienist-gloving-up-pink-gown.jpg', alt: 'Dental hygienist gloving up in pink gown' },
+  { src: '/dental/dental-hygienist-in-scrubs-portrait.jpg', alt: 'Dental hygienist portrait in scrubs' },
+  { src: '/dental/two-staff-smiling-in-clinic.jpg', alt: 'Two staff members smiling in the clinic' },
+  { src: '/dental/two-men-praying-before-clinic.jpg', alt: 'Two men praying before clinic begins' },
+  { src: '/dental/volunteer-greg-talking-to-boys.jpg', alt: 'Volunteer Greg talking to local boys' },
+  { src: '/dental/volunteer-greg-with-students.jpg', alt: 'Volunteer Greg with students' },
+  { src: '/dental/volunteer-comforting-young-girl.jpg', alt: 'Volunteer comforting a young girl' },
+  { src: '/dental/volunteers-comforting-small-boy.jpg', alt: 'Volunteers comforting a small boy' },
+  { src: '/dental/volunteer-resting-in-dental-chair.jpg', alt: 'Volunteer resting in a dental chair' },
+  { src: '/dental/boy-with-baseball-and-dentist.jpg', alt: 'Boy with baseball and dentist' },
+  { src: '/dental/patients-lining-up-clinic-entrance.jpg', alt: 'Patients lining up at clinic entrance' },
+  { src: '/dental/patients-waiting-room-haiti.jpg', alt: 'Patients in the waiting room' },
+  { src: '/dental/crowd-waiting-at-clinic-door.jpg', alt: 'Crowd waiting at the clinic door' },
+  { src: '/dental/coordinator-crowd-behind-fence.jpg', alt: 'Coordinator with crowd behind fence' },
+  { src: '/dental/volunteer-registering-crowd-outdoors.jpg', alt: 'Volunteer registering patients outdoors' },
+  { src: '/dental/community-gathered-outside-school.jpg', alt: 'Community gathered outside school' },
+  { src: '/dental/crowd-gathering-village-market.jpg', alt: 'Crowd gathering at village market' },
+  { src: '/dental/children-crowd-around-van.jpg', alt: 'Children crowding around mission van' },
+  { src: '/dental/children-closeup-boy-portrait.jpg', alt: 'Close-up portrait of a boy' },
+  { src: '/dental/girl-holding-baby-portrait.jpg', alt: 'Girl holding a baby, portrait' },
+  { src: '/dental/couple-portrait-outdoors.jpg', alt: 'Couple portrait outdoors' },
+  { src: '/dental/family-portrait-night.jpg', alt: 'Family portrait at night' },
+  { src: '/dental/mission-van-logo-closeup.jpg', alt: 'Mission van logo close-up' },
+  { src: '/dental/dental-mission-banner-bilingual.jpg', alt: 'Dental mission bilingual banner' },
+  { src: '/dental/mountain-valley-landscape-green.jpg', alt: 'Green mountain valley landscape' },
+  { src: '/dental/arid-hillside-village-landscape.jpg', alt: 'Arid hillside village landscape' },
+  { src: '/dental/village-scene-mountains-haiti.jpg', alt: 'Village scene with mountains in Haiti' },
+  { src: '/dental/girls-carrying-water-jugs.jpg', alt: 'Girls carrying water jugs' },
+  { src: '/dental/dental-clinic-panoramic-wide.jpg', alt: 'Dental clinic panoramic wide shot' },
+];
+---
+
+<BaseLayout title="Dental Gallery" description="Photos from Cheerful Heart Mission's dental missions in the Dominican Republic and Haiti.">
+  <Section bg="ivory" width="xl">
+    <div class="text-center mb-10">
+      <h1 class="font-heading font-black text-[clamp(2rem,1.5rem+2vw,3rem)] text-charcoal">Dental Gallery</h1>
+      <p class="font-body text-lg text-dark-gray mt-3">Photos from our dental missions in the Dominican Republic and Haiti.</p>
+    </div>
+    <ImageGallery images={images} />
+    <div class="flex justify-center gap-4 mt-10">
+      <Button href="/dental-mission/clinic" variant="secondary">About the Mission</Button>
+      <Button href="/dental-mission/team" variant="ghost">Meet the Team</Button>
+    </div>
+  </Section>
+</BaseLayout>
